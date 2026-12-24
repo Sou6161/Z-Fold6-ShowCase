@@ -1,154 +1,46 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/effect-coverflow";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import switching from "../assets/images/why-switch-switching.webp";
+import sharing from "../assets/images/why-switch-sharing.webp";
+import secure from "../assets/images/why-switch-secure.webp";
+import phones from "../assets/images/switch-to-galaxy.webp";
+import qr from "../assets/images/try-galaxy.webp";
+import accessories from "../assets/images/accessories.webp";
 
-const SwitchToGalaxy = () => {
-  const features = [
-    {
-      title: "Simple switching from iOS",
-      description:
-        "Switching from iOS is so easy! Thanks to Smart Switch, you can transfer your photos, videos, contacts and apps effortlessly.",
-      image:
-        "https://images.samsung.com/in/smartphones/galaxy-z-fold6/images/galaxy-z-fold6-features-why-switch-switching.jpg?imbypass=true",
-    },
-    {
-      title: "Seamless sharing",
-      description:
-        "Send files, data and content between devices, including iOS and PCs. It's a quick and secure way to openly share.",
-      image:
-        "https://images.samsung.com/in/smartphones/galaxy-z-fold6/images/galaxy-z-fold6-features-why-switch-sharing.jpg?imbypass=true",
-    },
-    {
-      title: "Your privacy. Secured.",
-      description:
-        "In Privacy and Security, quickly see which apps are accessing your information, then customize your settings. Plus, with Advanced Intelligence features, you can process data for AI services from your Galaxy device or on the cloud.",
-      image:
-        "https://images.samsung.com/in/smartphones/galaxy-z-fold6/images/galaxy-z-fold6-features-why-switch-secure.jpg?imbypass=true",
-    },
-    {
-      title: "Switch to Galaxy",
-      description:
-        "Switch to Galaxy, it's easy. Elevate your experience with features exclusive to Galaxy users.",
-      image:
-        "https://www.slazzer.com/downloads/576cbbf5-bde6-11ef-8be7-4fa7ce85451c/galaxy-z-fold6-features-switch-to-galaxy_prev_ui.png",
-    },
-    {
-      title: "Try Galaxy on your phone",
-      description:
-        "Experienced the newest Galaxy device yet? How about trying it out now? On your phone! Simply scan the QR code and download to begin.",
-      image:
-        "https://www.slazzer.com/downloads/b6018f35-bdee-11ef-8be7-4fa7ce85451c/galaxy-z-fold6-features-try-galaxy_prev_ui.png",
-    },
-  ];
+const REASONS = [
+  [switching, "Simple switching from iOS", "Smart Switch moves your photos, videos, contacts and apps across."],
+  [sharing, "Seamless sharing", "Send files between devices quickly and securely, including iOS and PCs."],
+  [secure, "Your privacy, secured", "See which apps use your information, and choose whether AI runs on your device or in the cloud."],
+];
 
-  const fadeInUpVariants = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-  };
+const SwitchToGalaxy = () => (
+  <section className="backdrop-dawn py-section text-ink">
+    <div className="wrap">
+      <h2 className="reveal text-title font-semibold">Why switch to Galaxy</h2>
+      <ul className="mt-10 grid gap-10 md:mt-14 md:grid-cols-3">
+        {REASONS.map(([icon, title, text]) => (
+          <li key={title} className="reveal">
+            <img src={icon} alt="" width="48" height="48" loading="lazy" className="rounded-full" />
+            <h3 className="mt-4 text-xl font-semibold tracking-tight">{title}</h3>
+            <p className="mt-1 max-w-sm text-ink/80">{text}</p>
+          </li>
+        ))}
+      </ul>
 
-  return (
-    <div className="relative -top-[14vh] md:-top-[17vh]  min-h-screen bg-black text-white overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-radial from-blue-900/20 via-black to-black" />
-
-      <motion.div
-        variants={fadeInUpVariants}
-        initial="initial"
-        animate="animate"
-        className="relative pt-16 pb-8 px-4 sm:px-6 lg:px-8"
-      >
-        <h1 className="text-4xl font-Rajdhani md:text-5xl lg:text-6xl font-bold text-center mb-8">
-          <span className="inline-block bg-gradient-to-r from-blue-400 via-white to-blue-400 bg-clip-text text-transparent">
-            Why switch to the Galaxy
-          </span>
-        </h1>
-      </motion.div>
-
-      <div className="relative w-full h-full px-4 [&_.swiper-button-next]:text-white [&_.swiper-button-next]:bg-white/10 [&_.swiper-button-next]:w-10 [&_.swiper-button-next]:h-10 [&_.swiper-button-next]:rounded-full [&_.swiper-button-next]:backdrop-blur-sm [&_.swiper-button-next]:transition-all [&_.swiper-button-next]:hover:bg-white/20 [&_.swiper-button-next]:after:content-[''] [&_.swiper-button-next]:after:w-3 [&_.swiper-button-next]:after:h-3 [&_.swiper-button-next]:after:border-t-2 [&_.swiper-button-next]:after:border-r-2 [&_.swiper-button-next]:after:border-white [&_.swiper-button-next]:after:rotate-45 [&_.swiper-button-next]:after:block [&_.swiper-button-prev]:text-white [&_.swiper-button-prev]:bg-white/10 [&_.swiper-button-prev]:w-10 [&_.swiper-button-prev]:h-10 [&_.swiper-button-prev]:rounded-full [&_.swiper-button-prev]:backdrop-blur-sm [&_.swiper-button-prev]:transition-all [&_.swiper-button-prev]:hover:bg-white/20 [&_.swiper-button-prev]:after:content-[''] [&_.swiper-button-prev]:after:w-3 [&_.swiper-button-prev]:after:h-3 [&_.swiper-button-prev]:after:border-t-2 [&_.swiper-button-prev]:after:border-l-2 [&_.swiper-button-prev]:after:border-white [&_.swiper-button-prev]:after:rotate-[-45deg] [&_.swiper-button-prev]:after:block [&_.swiper-pagination-bullet]:bg-white/50 [&_.swiper-pagination-bullet]:w-2 [&_.swiper-pagination-bullet]:h-2 [&_.swiper-pagination-bullet-active]:bg-blue-500 [&_.swiper-pagination-bullet-active]:w-3 [&_.swiper-pagination-bullet-active]:h-3">
-        <Swiper
-          effect="coverflow"
-          grabCursor={true}
-          centeredSlides={true}
-          slidesPerView="auto"
-          coverflowEffect={{
-            rotate: 0,
-            stretch: 0,
-            depth: 100,
-            modifier: 2,
-            slideShadows: false,
-          }}
-          pagination={{ clickable: true }}
-          navigation={true}
-          modules={[EffectCoverflow, Pagination, Navigation]}
-          className="w-full lg:w-[80vw]  lg:h-[45vh] mx-auto h-[60vh]"
-        >
-          {features.map((feature, index) => (
-            <SwiperSlide
-              key={index}
-              className={`${
-                index === 3 || index === 4
-                  ? "w-[80%] sm:w-[70%] md:w-[60%] lg:w-[50%] aspect-video"
-                  : "w-[90%] sm:w-[80%] md:w-[70%] lg:w-[60%] aspect-video"
-              }`}
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="h-full rounded-2xl overflow-hidden bg-gradient-to-b from-white/5 to-white/10 backdrop-blur-sm border border-white/10 group hover:border-white/20 transition-all duration-300"
-              >
-                <div className="h-[40vh] p-6 md:p-8 space-y-6 ">
-                  <div className="relative h-[15vh] rounded-xl overflow-hidden">
-                    <img
-                      src={feature.image}
-                      alt={feature.title}
-                      className={`${
-                        index === 3 || index === 4
-                          ? "w-[25vw] h-[17vh] object-cover"
-                          : " object-cover"
-                      } transform group-hover:scale-105 transition-transform duration-700 rounded-xl`}
-                    />
-                  </div>
-
-                  <div className="space-y-4">
-                    <h2 className="text-2xl font-Exo md:text-3xl font-bold bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">
-                      {feature.title}
-                    </h2>
-                    <p className="text-base font-comfortaa md:text-lg text-gray-300">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-      <div className="relative h-[40vh] w-full mt-20">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.samsung.com/in/smartphones/galaxy-z-fold6/images/galaxy-z-fold6-features-accessories.jpg?imbypass=true"
-            alt=""
-            className="w-full h-[35vh] object-cover brightness-200 contrast-125"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-black/70" />
-        </div>
-        
-        <div className="relative z-10 h-full flex flex-col items-center justify-center space-y-8">
-          <h1 className="text-5xl font-Questrial md:text-6xl font-bold bg-gradient-to-r from-blue-400 to-white bg-clip-text text-transparent">
-            Accessories
-          </h1>
-          <button className="px-8 py-3 font-Exo bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white font-medium transition-all duration-300 border border-white/20 hover:border-white/30">
-            Explore more
-          </button>
-        </div>
+      <div className="mt-16 grid gap-5 md:grid-cols-2">
+        <article className="reveal flex items-center gap-6 rounded-2xl bg-white p-6 md:p-8">
+          <img src={qr} alt="QR code for the Try Galaxy app" loading="lazy" className="h-auto w-28 shrink-0 rounded-lg sm:w-40" />
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight">Try Galaxy on your phone</h3>
+            <p className="mt-2 text-ink/80">Scan the code and take it for a spin on the phone you have now.</p>
+            <img src={phones} alt="" loading="lazy" className="mt-5 hidden h-auto w-44 lg:block" />
+          </div>
+        </article>
+        <article className="reveal relative min-h-[260px] overflow-hidden rounded-2xl bg-[#f3f3f3]">
+          <img src={accessories} alt="Galaxy Z Fold6 cases and S Pen" width="631" height="416" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <h3 className="absolute bottom-5 left-5 rounded-full bg-ink px-4 py-2 font-medium text-white">Cases and S Pen</h3>
+        </article>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default SwitchToGalaxy;

@@ -10,30 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/exo-2": "^5.1.0",
-    "@fontsource/open-sans": "^5.1.0",
-    "@gsap/react": "^2.1.1",
-    "@react-three/fiber": "^8.17.10",
-    "@studio-freight/lenis": "^1.0.42",
-    "@studio-freight/react-lenis": "^0.0.47",
+    "@fontsource-variable/urbanist": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "gsap": "^3.12.5",
-    "lenis": "^1.1.18",
-    "lucide": "^0.468.0",
+    "lenis": "^1.3.32",
     "lucide-react": "^0.468.0",
-    "motion": "^11.13.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.4.0",
-    "react-intersection-observer": "^9.13.1",
-    "react-router": "^7.0.2",
-    "react-router-dom": "^7.0.2",
-    "split-type": "^0.3.4",
-    "swiper": "^11.1.15",
-    "tailwind-merge": "^2.5.5",
-    "tailwindcss-animate": "^1.0.7",
-    "three": "^0.171.0"
+    "tailwind-merge": "^2.5.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",

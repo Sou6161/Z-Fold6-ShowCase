@@ -1,50 +1,29 @@
-import { AlarmClockMinus } from "lucide-react";
-
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ["class"],
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+      screens: {
+        // Phones held sideways
+        short: { raw: "(orientation: landscape) and (max-height: 500px)" },
       },
-      colors: {},
-      animation: {
-        meteor: "meteor 5s linear infinite",
+      colors: {
+        ink: "#0b0c0d",
+        paper: "#e9ebec",
+        silver: "#a9adb1",
+        violet: "#8b6cff",
+        mint: "#35e0a6",
+        amber: "#ffc04a",
+        coral: "#ff7d61",
       },
-      keyframes: {
-        meteor: {
-          "0%": {
-            transform: "rotate(215deg) translateX(0)",
-            opacity: "1",
-          },
-          "70%": {
-            opacity: "1",
-          },
-          "100%": {
-            transform: "rotate(215deg) translateX(-500px)",
-            opacity: "0",
-          },
-        },
+      fontSize: {
+        hero: ["clamp(3rem, min(12.5vw, 24svh), 12rem)", { lineHeight: "0.92", letterSpacing: "-0.045em" }],
+        title: ["clamp(2.1rem, min(5.4vw, 11svh), 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
       },
-      fontFamily: {
-        lobster: ["Lobster", "serif"],
-        Rajdhani: ["Rajdhani", "serif"],
-        Questrial: ["Questrial", "serif"],
-        Exo: ["Exo", "serif"],
-        arvobold: ["Arvo", "serif"],
-        comfortaa: ["Comfortaa", "serif"],
-        Acme: ["Acme", "serif"],
-        righteous: ["Righteous", "serif"],
-        Russo: ["Russo One", "serif"],
-        francois: ["Francois One", "serif"],
-        lexend: ["Lexend", "serif"],
-        chakra:["Chakra Petch", "serif"]
+      spacing: {
+        section: "clamp(5rem, 11vw, 10rem)",
       },
     },
   },
-  // plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };

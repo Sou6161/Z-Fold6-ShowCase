@@ -9,7 +9,7 @@ Experience the website live at: [Z Fold 6 Showcase](https://z-fold6-showcase.ver
 
 ## ✨ Features
 
-- Stunning animations powered by GSAP and Framer Motion
+- Product films scrubbed by scroll, drawn on canvas from WebP frames
 - Buttery-smooth scrolling experience with Lenis
 - Fully responsive design that works across all devices
 - Modern UI/UX with attention to detail
@@ -21,10 +21,10 @@ Experience the website live at: [Z Fold 6 Showcase](https://z-fold6-showcase.ver
 - **ReactJS** - Frontend framework
 - **JavaScript (ES6+)** - Programming language
 - **Tailwind CSS** - Utility-first CSS framework
-- **GSAP** - Professional-grade animation library
-- **Framer Motion** - Production-ready motion library
 - **Lenis** - Smooth scroll library
 - **Vite** - Next generation frontend tooling
+
+The scroll films are generated from the source videos with `python3 scripts/build-frames.py` (needs ffmpeg and Pillow).
 
 ## 🚀 Getting Started
 

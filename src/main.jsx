@@ -1,22 +1,14 @@
-import React from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import { ReactLenis } from "@studio-freight/react-lenis";
+import { ReactLenis } from "lenis/react";
+import "@fontsource-variable/urbanist";
 import App from "./App.jsx";
 import "./index.css";
 
-function Layout({ children }) {
-  return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
-      {children}
-    </ReactLenis>
-  );
-}
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Lenis smooths the mouse wheel only; touch keeps the phone's native scrolling.
 createRoot(document.getElementById("root")).render(
-    <BrowserRouter>
-      <Layout>
-        <App />
-      </Layout>
-    </BrowserRouter>
+  <ReactLenis root options={{ lerp: 0.12, smoothWheel: !reducedMotion, anchors: true }}>
+    <App />
+  </ReactLenis>
 );
