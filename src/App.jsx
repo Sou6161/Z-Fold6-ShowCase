@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLenis } from "lenis/react";
 import Header from "./Components/Header";
 import Hero from "./Components/Hero";
 import Quotes from "./Components/Quotes";
@@ -33,7 +34,20 @@ function useReveal() {
   }, []);
 }
 
+/** Hold smooth scrolling until the splash screen starts to open. */
+function useScrollLock() {
+  const lenis = useLenis();
+  useEffect(() => {
+    if (!lenis || !document.documentElement.classList.contains("splash-on")) return;
+    const start = () => lenis.start();
+    lenis.stop();
+    window.addEventListener("splash:open", start, { once: true });
+    return () => window.removeEventListener("splash:open", start);
+  }, [lenis]);
+}
+
 const App = () => {
+  useScrollLock();
   useReveal();
   return (
     <>

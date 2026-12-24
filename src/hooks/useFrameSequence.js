@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
-import { frameUrl, loadOrder } from "../lib/frames";
+import { loadedFrame, loadFrame, loadOrder, PORTRAIT } from "../lib/frames";
 
 const CONCURRENT_LOADS = 8;
-const PORTRAIT = "(max-aspect-ratio: 6/5)";
 
 /**
  * Plays a sequence of images on a canvas, driven only by how far `trackRef`
@@ -44,15 +43,11 @@ export function useFrameSequence({ trackRef, canvasRef, sets, onProgress, paint,
       const next = () => {
         if (mine !== generation || queue.length === 0) return;
         const index = queue.shift();
-        const img = new Image();
-        img.decoding = "async";
-        img.onload = () => {
+        loadFrame(set, index).then((img) => {
           if (mine !== generation) return;
-          images[index] = img;
+          if (img) images[index] = img;
           next();
-        };
-        img.onerror = next;
-        img.src = frameUrl(set, index);
+        });
       };
       for (let i = 0; i < CONCURRENT_LOADS; i++) next();
     };
@@ -61,7 +56,7 @@ export function useFrameSequence({ trackRef, canvasRef, sets, onProgress, paint,
       const wanted = portrait.matches ? sets.tall : sets.wide;
       if (wanted === set) return;
       set = wanted;
-      images = [];
+      images = Array.from({ length: set.count }, (_, i) => loadedFrame(set, i));
       drawn = null;
       if (started) load();
     };

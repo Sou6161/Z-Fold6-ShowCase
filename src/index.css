@@ -168,6 +168,15 @@
     animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
+  /* The opening scene waits for the splash screen, then settles into place. */
+  .splash-on .title-word > span {
+    animation-play-state: paused;
+  }
+
+  .splash-opened #top canvas {
+    animation: arrive 1.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   .rise {
     animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -294,6 +303,10 @@
 
 @keyframes rise {
   from { transform: translateY(110%); }
+}
+
+@keyframes arrive {
+  from { transform: scale(1.35); }
 }
 
 @keyframes nudge {

@@ -3,6 +3,7 @@ import { ReactLenis } from "lenis/react";
 import "@fontsource-variable/urbanist";
 import App from "./App.jsx";
 import "./index.css";
+import { runSplash } from "./lib/splash";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -12,3 +13,5 @@ createRoot(document.getElementById("root")).render(
     <App />
   </ReactLenis>
 );
+
+runSplash();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="splash-on">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -19,10 +19,52 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" as="image" href="/frames/v1/film-wide/000.webp" media="(min-aspect-ratio: 1201/1000)" />
     <link rel="preload" as="image" href="/frames/v1/film-tall/000.webp" media="(max-aspect-ratio: 6/5)" />
-    <script type="module" crossorigin src="/assets/index-C7x3oN6I.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CyxQ6zIp.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/urbanist-latin-wght-normal-D69JTELx.woff2" />
+    <noscript><style>#splash { display: none } .splash-on { overflow: auto !important }</style></noscript>
+    <!-- Inline so the splash is the very first thing painted. Driven by src/lib/splash.js. -->
+    <style>
+      html { background: #040507 }
+      .splash-on { overflow: hidden; scrollbar-gutter: stable }
+      #splash { --p: 0; position: fixed; inset: 0; z-index: 100; overflow: hidden; perspective: 180vw; color: #fff; font-family: "Urbanist Variable", system-ui, sans-serif; animation: splash-bail 0s 20s forwards }
+      #splash .flood { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, #fff 0, #dfe7ff 14%, #6f97ff 32%, #3a46f0 56%, #6a2fd0 80%, #ff7d61 120%) }
+      #splash .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: #040507; backface-visibility: hidden; will-change: transform }
+      #splash .left { left: 0; transform-origin: left }
+      #splash .right { right: 0; transform-origin: right }
+      #splash .face { position: absolute; top: 0; bottom: 0; width: 100vw; display: grid; place-items: center }
+      #splash .left .face { left: 0 }
+      #splash .right .face { right: 0 }
+      #splash .glow { position: absolute; inset: 0; opacity: calc(0.25 + var(--p) * 0.75); transform: scaleX(calc(0.12 + var(--p) * 0.88)); background: radial-gradient(50% 75% at 50% 50%, rgb(58 84 255 / 0.6), rgb(106 69 240 / 0.28) 45%, transparent) }
+      #splash .word { grid-area: 1 / 1; font-size: min(31vw, 62vh); font-weight: 600; line-height: 1.1; letter-spacing: -0.05em; padding: 0 0.06em; white-space: nowrap; opacity: 0; transition: opacity 0.5s }
+      #splash.ready .word { opacity: 1 }
+      #splash .dim { color: rgb(255 255 255 / 0.09) }
+      #splash .lit { color: transparent; background: linear-gradient(90deg, #8b6cff, #4d86ff 28%, #fff 50%, #ffc04a 72%, #ff7d61); background-clip: text; -webkit-background-clip: text; clip-path: inset(0 calc((1 - var(--p)) * 50%)) }
+      #splash .hinge { position: absolute; left: 50%; top: 50%; width: 3px; height: 100%; margin-left: -1.5px; border-radius: 3px; background: linear-gradient(transparent, #7da2ff 12%, #fff 50%, #7da2ff 88%, transparent); box-shadow: 0 0 24px 3px rgb(110 140 255 / 0.8); transform: translateY(-50%) scaleY(calc(0.08 + var(--p) * 0.92)) }
+      #splash .note { position: absolute; bottom: max(5vh, env(safe-area-inset-bottom)); font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums }
+      #splash .left .note { left: max(5vw, env(safe-area-inset-left)) }
+      #splash .right .note { right: max(5vw, env(safe-area-inset-right)) }
+      #splash.open { pointer-events: none }
+      #splash.open .half { transition: transform 1.4s cubic-bezier(0.55, 0.05, 0.15, 1) }
+      #splash.open .left { transform: rotateY(-102deg) }
+      #splash.open .right { transform: rotateY(102deg) }
+      #splash.open .hinge { opacity: 0; transition: opacity 0.18s }
+      #splash.open .flood { animation: splash-flood 1.7s ease-in-out both }
+      @keyframes splash-flood { 0%, 24% { opacity: 1 } 100% { opacity: 0 } }
+      @keyframes splash-bail { to { visibility: hidden; pointer-events: none } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash.open { opacity: 0; transition: opacity 0.4s !important }
+        #splash.open .half { transform: none }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-DdjIXYD3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BnZwZnD7.css">
   </head>
   <body>
+    <div id="splash" role="progressbar" aria-label="Loading Galaxy Z Fold6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="flood"></div>
+      <div class="half left" aria-hidden="true"><div class="face"><span class="glow"></span><span class="word dim">Fold6</span><span class="word lit">Fold6</span></div><span class="note">Galaxy Z</span></div>
+      <div class="half right" aria-hidden="true"><div class="face"><span class="glow"></span><span class="word dim">Fold6</span><span class="word lit">Fold6</span></div><span class="note" data-percent>0%</span></div>
+      <div class="hinge"></div>
+    </div>
     <div id="root"></div>
   </body>
 </html>

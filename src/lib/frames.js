@@ -20,6 +20,38 @@ export const GAME = {
 export const frameUrl = (set, i) =>
   `${set.dir}/${String(i).padStart(3, "0")}.webp`;
 
+/** Tall frames are used when the screen is roughly square or taller. */
+export const PORTRAIT = "(max-aspect-ratio: 6/5)";
+
+// The splash screen and the scenes share these, so no frame is fetched twice.
+const frames = new Map();
+
+/** Resolves to the image, or to null if it could not be loaded. */
+export function loadFrame(set, i) {
+  const url = frameUrl(set, i);
+  let entry = frames.get(url);
+  if (!entry) {
+    entry = { image: null };
+    entry.promise = new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        entry.image = img;
+        resolve(img);
+      };
+      img.onerror = () => {
+        frames.delete(url);
+        resolve(null);
+      };
+      img.src = url;
+    });
+    frames.set(url, entry);
+  }
+  return entry.promise;
+}
+
+export const loadedFrame = (set, i) => frames.get(frameUrl(set, i))?.image;
+
 // Coarse-to-fine order: every 16th frame first, then the gaps. Scrubbing works
 // across the whole film almost at once and sharpens as the rest arrives.
 export function loadOrder(count, step = 1) {
